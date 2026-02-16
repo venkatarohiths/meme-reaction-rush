@@ -15,4 +15,4 @@
 
 ## Known limitations
 - Play Console submission, policy attestations, and staged rollout actions remain owner-only.
-- Release key material (`android/key.properties` + keystore) must be provided on owner machine prior to final upload build.
+- Release key material generated and configured (see `android/upload-keystore.jks`). BACKUP REQUIRED.

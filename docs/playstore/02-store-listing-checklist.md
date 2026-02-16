@@ -4,8 +4,8 @@
 - **App name**: Meme Reaction Rush
 - **Default language**: English (United States)
 - **Category**: Game → Casual
-- **Contact email**: `<OWNER_EMAIL>`
-- **Privacy policy URL**: `<HOSTED_PRIVACY_POLICY_URL>`
+- **Contact email**: support@rorostudio.com
+- **Privacy policy URL**: https://rorostudio.com/privacy/meme-reaction-rush
 
 ## Short description (<=80 chars)
 Use this exact text:
