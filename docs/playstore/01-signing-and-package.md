@@ -1,40 +1,47 @@
-# Android Signing + Package Setup
+# Android Signing + Package Setup (Production)
 
-## 1) Confirm package name
-Current package:
-- `com.rorostudio.memereactionrush`
+## Package ID (must stay constant after first release)
+- Final package/application ID: `com.rorostudio.memereactionrush`
+- Verified in:
+  - `android/app/build.gradle.kts` (`namespace`, `applicationId`)
+  - `android/app/src/main/kotlin/com/rorostudio/memereactionrush/MainActivity.kt`
 
-If changing it, update:
-- `android/app/build.gradle.kts` (`namespace`, `applicationId`)
-- Kotlin package path under `android/app/src/main/kotlin/...`
-
-## 2) Generate upload keystore
-
+## 1) Generate upload keystore (owner machine)
 ```bash
-keytool -genkey -v \
-  -keystore ~/upload-keystore.jks \
-  -alias upload \
-  -keyalg RSA -keysize 2048 -validity 10000
+cd /Users/roroagent/.openclaw/workspace/meme_reaction_rush
+./scripts/generate_keystore.sh "$HOME/upload-keystore.jks" upload "<STORE_PASSWORD>" "<KEY_PASSWORD>"
 ```
 
-## 3) Configure `key.properties` (local only, never commit secrets)
-Create `android/key.properties`:
+## 2) Create local signing properties (never commit)
+```bash
+cd /Users/roroagent/.openclaw/workspace/meme_reaction_rush
+./scripts/setup_key_properties.sh "$HOME/upload-keystore.jks" upload "<STORE_PASSWORD>" "<KEY_PASSWORD>" android
+```
 
+This writes `android/key.properties` with:
 ```properties
-storePassword=YOUR_STORE_PASSWORD
-keyPassword=YOUR_KEY_PASSWORD
+storePassword=...
+keyPassword=...
 keyAlias=upload
-storeFile=/Users/you/upload-keystore.jks
+storeFile=/absolute/path/to/upload-keystore.jks
 ```
 
-## 4) Wire signing in Gradle
-Update release signing config in `android/app/build.gradle.kts` to load `key.properties` and use release key.
+## 3) Verify release signing wiring
+`android/app/build.gradle.kts` loads `key.properties` when present and uses release signing config.
 
-## 5) Build release AAB
+- If `android/key.properties` exists -> signed with release key.
+- If missing -> falls back to debug signing (local-only fallback).
 
+## 4) Build release bundle
 ```bash
-flutter build appbundle --release
+cd /Users/roroagent/.openclaw/workspace/meme_reaction_rush
+/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/flutter build appbundle --release
 ```
 
-Upload output:
+Output:
 - `build/app/outputs/bundle/release/app-release.aab`
+
+## 5) Play App Signing notes (owner-only in Console)
+- Upload `app-release.aab` to an internal track first.
+- Keep the upload keystore backed up securely (password manager + encrypted backup).
+- Do not rotate key unless necessary.

@@ -1,23 +1,39 @@
-# Content Rating + Data Safety Guidance
+# Content Rating + Data Safety (Actionable Submission Answers)
 
-## Content Rating (IARC)
-Recommended answers for this MVP (verify at submission time):
-- Violence: None
-- Sexual content: None
-- Language: Mild / none (depending on final prompt copy)
-- User-generated content: No
-- Gambling: No
+## IARC Content Rating (recommended answers for current build)
+- Violence: **None**
+- Blood/Gore: **None**
+- Sexual content or nudity: **None**
+- Profanity: **None / Mild (if final prompt wording changes)**
+- Drugs/Alcohol/Tobacco: **None**
+- Gambling: **None**
+- User-generated content: **No**
+- Location sharing: **No**
 
-Likely outcome: Everyone / Teen depending on wording.
+Expected rating: **Everyone** or **Teen** (depends on final wording).
 
-## Data Safety Form (Google Play)
-For current MVP behavior:
-- Data collection: No personal data collected
-- Data sharing: No
-- Data encryption in transit: Not applicable for offline app
-- Data deletion request: Not applicable (no account/back-end)
+## Data Safety form (Google Play)
+For this release candidate:
+- Does app collect data? **No**
+- Does app share data? **No**
+- Is all data encrypted in transit? **Not applicable (no network data collection)**
+- Can users request data deletion? **Not applicable (no account/server data)**
+
+## Device/storage behavior disclosure
+- Local storage only:
+  - Best score
+  - Sound enabled toggle
+  - Haptics enabled toggle
+- Storage mechanism: `SharedPreferences` (on-device)
 
 ## Permissions
-Current app should require no dangerous permissions for gameplay.
+- Dangerous permissions required: **None**
+- Internet required: **No** (offline gameplay)
 
-If adding analytics/ads later, revisit Data Safety disclosures.
+## Recheck triggers before each release
+Re-open Data Safety if you add:
+- Analytics SDK
+- Ads SDK
+- Crash reporting with identifiers
+- Account/login
+- Cloud save / backend APIs

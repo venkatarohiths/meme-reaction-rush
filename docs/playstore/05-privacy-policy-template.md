@@ -1,7 +1,7 @@
-# Privacy Policy Template Snippet (for Play Console field)
+# Privacy Policy Template Snippet (Play Console field)
 
-Use hosted URL to full policy (`PRIVACY_POLICY.md` rendered on static host).
+Use the hosted URL of `PRIVACY_POLICY.md`.
 
-Suggested short text:
+Copy-ready short text:
 
-> Meme Reaction Rush does not collect personal data. The app stores only local gameplay data (best score/settings) on-device. No data is shared with third parties in this MVP version.
+> Meme Reaction Rush does not collect, transmit, or sell personal data. The app stores only local gameplay preferences and progress data on-device (best score, sound toggle, and haptics toggle). No account is required and no third-party analytics or ads SDK is used in this release candidate.

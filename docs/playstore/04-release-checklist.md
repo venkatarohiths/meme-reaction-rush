@@ -1,27 +1,35 @@
-# Release Checklist
+# Release Checklist (RC1)
 
-## Preflight
-- [ ] `flutter pub get`
-- [ ] `flutter analyze` passes
-- [ ] `flutter test` passes
-- [ ] Version bump in `pubspec.yaml` (`x.y.z+build`)
-- [ ] App ID confirmed (`com.rorostudio.memereactionrush` or final)
+## Preflight quality gates
+- [ ] `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/flutter pub get`
+- [ ] `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/dart format --set-exit-if-changed .`
+- [ ] `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/flutter analyze`
+- [ ] `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/flutter test`
+- [ ] Version in `pubspec.yaml` is correct (`1.0.0+2` for RC1)
+- [ ] Package ID remains `com.rorostudio.memereactionrush`
 
-## Legal + Policy
-- [ ] Privacy policy hosted at public URL
-- [ ] Data Safety form completed
-- [ ] Content rating questionnaire completed
-- [ ] Copyright audit of all assets complete
+## Legal + policy
+- [ ] Host `PRIVACY_POLICY.md` at a public HTTPS URL
+- [ ] Fill Data Safety form using `03-content-rating-and-data-safety.md`
+- [ ] Complete IARC questionnaire
+- [ ] Final copyright audit of prompts/audio/icon/graphics
 
-## Store Assets
-- [ ] App icon uploaded
-- [ ] Feature graphic uploaded
-- [ ] 2-8 phone screenshots uploaded
-- [ ] Short + full descriptions finalized
+## Store assets and listing
+- [ ] Upload icon (512x512)
+- [ ] Upload feature graphic (1024x500)
+- [ ] Upload 2-8 screenshots (phone)
+- [ ] Paste short/full description from `02-store-listing-checklist.md`
+- [ ] Verify contact email + policy URL
 
-## Release Build
-- [ ] Release signing configured
-- [ ] `flutter build appbundle --release`
-- [ ] Upload AAB to Play Console
-- [ ] Create release notes
-- [ ] Rollout staged (recommended)
+## Release signing + bundle
+- [ ] Generate/upload keystore (owner machine)
+- [ ] Create `android/key.properties` locally
+- [ ] Run release build command:
+  - `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/flutter build appbundle --release`
+- [ ] Confirm output exists: `build/app/outputs/bundle/release/app-release.aab`
+
+## Console rollout (owner-only)
+- [ ] Create Internal testing release
+- [ ] Upload AAB + release notes
+- [ ] Resolve any Play warnings/errors
+- [ ] Promote to closed/production with staged rollout (recommended 10% → 50% → 100%)

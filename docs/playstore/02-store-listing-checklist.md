@@ -1,27 +1,49 @@
-# Store Listing + Creative Checklist
+# Store Listing + Creative Checklist (Copy-Ready)
 
-## Listing Text
-- App name: Meme Reaction Rush
-- Short description (<= 80 chars)
-- Full description (keyword-optimized, no spam)
-- Contact email
-- Optional website/privacy policy URL
+## App details
+- **App name**: Meme Reaction Rush
+- **Default language**: English (United States)
+- **Category**: Game → Casual
+- **Contact email**: `<OWNER_EMAIL>`
+- **Privacy policy URL**: `<HOSTED_PRIVACY_POLICY_URL>`
 
-## Graphics
-- App icon: 512x512 PNG (32-bit)
-- Feature graphic: 1024x500 PNG/JPG
-- Phone screenshots: at least 2, up to 8
-  - Suggested: 1080x1920 or 1440x2560
-  - Capture gameplay, end score, toggle/settings UI
+## Short description (<=80 chars)
+Use this exact text:
 
-## Screenshot Shot List (suggested)
-1. Main gameplay with timer + 3 choices
-2. Correct answer streak moment
-3. End round score + best score
-4. Haptics/sound toggles shown
-5. Bright card/gradient visual style
+`Fast meme reaction rounds: tap fast, build streaks, beat your best score.`
 
-## Content Compliance
-- No copyrighted meme media
-- No trademarked logos in screenshots
-- No misleading claims ("#1" etc.)
+## Full description (copy-ready)
+Use this exact text:
+
+`Meme Reaction Rush is a fast, funny reaction game built for quick sessions. You get 20 seconds per round to pick the best meme-style response and stack your streak.
+
+⚡ Quick rounds
+Play in short bursts with a 20-second timer.
+
+🔥 Score and streak system
+Correct answers build streaks and boost points. Misses break streak and reduce score.
+
+🎮 Clean, responsive gameplay
+Simple controls, colorful UI, and snappy transitions.
+
+🔒 Privacy-friendly
+No account required. Best score and settings are stored locally on your device.
+
+If you enjoy quick arcade-style challenge games with meme energy, Meme Reaction Rush is for you.`
+
+## Graphics specs
+- **App icon**: 512 x 512 PNG (uploaded from generated production icon set)
+- **Feature graphic**: 1024 x 500 PNG/JPG
+- **Phone screenshots**: 2–8 required
+
+## Screenshot shot list (capture in this order)
+1. Main gameplay (timer + score + streak visible)
+2. Mid-round prompt and answer choices
+3. End-of-round result (score + best)
+4. Settings sheet (sound/haptics/reset)
+5. Replay flow after round end
+
+## Creative compliance checks
+- No copyrighted third-party meme art/audio.
+- No third-party logos/trademarks.
+- No deceptive claims ("#1", "best ever", etc.).
