@@ -6,16 +6,28 @@ import 'package:flutter/services.dart';
 
 import '../data/local_score_repository.dart';
 import '../data/question_bank.dart';
+import '../data/sfx_service.dart';
 import '../domain/meme_question.dart';
 
+typedef QuestionProvider = List<MemeQuestion> Function();
+
 class GameController extends ChangeNotifier {
-  GameController({required LocalScoreRepository scoreRepository})
-    : _scoreRepository = scoreRepository;
+  GameController({
+    required LocalScoreRepository scoreRepository,
+    SfxService? sfxService,
+    QuestionProvider? questionProvider,
+    Random? random,
+  }) : _scoreRepository = scoreRepository,
+       _sfxService = sfxService ?? SfxService(),
+       _questionProvider = questionProvider ?? (() => QuestionBank.questions),
+       _random = random ?? Random();
 
   static const int roundDurationSeconds = 20;
 
   final LocalScoreRepository _scoreRepository;
-  final Random _random = Random();
+  final SfxService _sfxService;
+  final QuestionProvider _questionProvider;
+  final Random _random;
 
   Timer? _timer;
   int _remainingSeconds = roundDurationSeconds;
@@ -25,6 +37,7 @@ class GameController extends ChangeNotifier {
   bool _isFinished = false;
   bool _hapticsEnabled = true;
   bool _soundEnabled = true;
+  bool _answerLocked = false;
   MemeQuestion? _currentQuestion;
 
   int get remainingSeconds => _remainingSeconds;
@@ -38,23 +51,34 @@ class GameController extends ChangeNotifier {
 
   Future<void> init() async {
     _bestScore = await _scoreRepository.getBestScore();
+    _soundEnabled = await _scoreRepository.getSoundEnabled();
+    _hapticsEnabled = await _scoreRepository.getHapticsEnabled();
     _nextQuestion();
     _startTimer();
     notifyListeners();
   }
 
-  void toggleHaptics() {
+  Future<void> toggleHaptics() async {
     _hapticsEnabled = !_hapticsEnabled;
+    await _scoreRepository.saveHapticsEnabled(_hapticsEnabled);
     notifyListeners();
   }
 
-  void toggleSound() {
+  Future<void> toggleSound() async {
     _soundEnabled = !_soundEnabled;
+    await _scoreRepository.saveSoundEnabled(_soundEnabled);
     notifyListeners();
   }
 
-  void answer(int selectedIndex) {
-    if (_isFinished || _currentQuestion == null) return;
+  Future<void> resetBestScore() async {
+    _bestScore = 0;
+    await _scoreRepository.resetBestScore();
+    notifyListeners();
+  }
+
+  Future<void> answer(int selectedIndex) async {
+    if (_isFinished || _currentQuestion == null || _answerLocked) return;
+    _answerLocked = true;
 
     final isCorrect = selectedIndex == _currentQuestion!.correctIndex;
     if (isCorrect) {
@@ -63,15 +87,18 @@ class GameController extends ChangeNotifier {
       if (_hapticsEnabled) {
         HapticFeedback.lightImpact();
       }
+      await _sfxService.playCorrect(enabled: _soundEnabled);
     } else {
       _streak = 0;
       _score = max(0, _score - 3);
       if (_hapticsEnabled) {
         HapticFeedback.heavyImpact();
       }
+      await _sfxService.playWrong(enabled: _soundEnabled);
     }
 
     _nextQuestion();
+    _answerLocked = false;
     notifyListeners();
   }
 
@@ -81,30 +108,57 @@ class GameController extends ChangeNotifier {
     _score = 0;
     _streak = 0;
     _isFinished = false;
+    _answerLocked = false;
     _nextQuestion();
     _startTimer();
     notifyListeners();
   }
 
+  void pauseTimer() {
+    _timer?.cancel();
+    _timer = null;
+  }
+
+  void resumeTimer() {
+    if (_isFinished || _timer != null) return;
+    _startTimer();
+  }
+
   void _nextQuestion() {
-    final list = QuestionBank.questions;
+    final list = _questionProvider();
+    if (list.isEmpty) {
+      _currentQuestion = const MemeQuestion(
+        prompt:
+            'No prompts available right now. Tap "Run it back" after update.',
+        choices: ['OK'],
+        correctIndex: 0,
+      );
+      return;
+    }
     _currentQuestion = list[_random.nextInt(list.length)];
+  }
+
+  @visibleForTesting
+  Future<void> onTick() async {
+    if (_isFinished) return;
+
+    _remainingSeconds--;
+    if (_remainingSeconds <= 0) {
+      _remainingSeconds = 0;
+      await _finishGame();
+    }
+    notifyListeners();
   }
 
   void _startTimer() {
     _timer = Timer.periodic(const Duration(seconds: 1), (timer) async {
-      _remainingSeconds--;
-
-      if (_remainingSeconds <= 0) {
-        _remainingSeconds = 0;
-        await _finishGame();
-      }
-      notifyListeners();
+      await onTick();
     });
   }
 
   Future<void> _finishGame() async {
     _timer?.cancel();
+    _timer = null;
     _isFinished = true;
     if (_score > _bestScore) {
       _bestScore = _score;
@@ -115,6 +169,7 @@ class GameController extends ChangeNotifier {
   @override
   void dispose() {
     _timer?.cancel();
+    unawaited(_sfxService.dispose());
     super.dispose();
   }
 }

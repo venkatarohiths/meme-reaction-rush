@@ -1,7 +1,7 @@
 name: meme_reaction_rush
 description: "Fast meme-reaction arcade game MVP for Android-first launch."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.0+2
 
 environment:
   sdk: ^3.11.0
@@ -11,13 +11,25 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
   shared_preferences: ^2.5.3
+  audioplayers: ^6.5.1
+  package_info_plus: ^8.3.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
   assets:
     - assets/placeholders/
+    - assets/audio/
+    - assets/icon/
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  image_path: "assets/icon/app_icon.png"
+  adaptive_icon_background: "#FFF2FB"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
+  min_sdk_android: 21
