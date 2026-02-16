@@ -1,11 +1,11 @@
-# Release Checklist (RC1)
+# Release Checklist (RC2)
 
 ## Preflight quality gates
 - [ ] `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/flutter pub get`
 - [ ] `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/dart format --set-exit-if-changed .`
 - [ ] `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/flutter analyze`
 - [ ] `/Users/roroagent/.openclaw/workspace/flutter-sdk/bin/flutter test`
-- [ ] Version in `pubspec.yaml` is correct (`1.0.0+2` for RC1)
+- [ ] Version in `pubspec.yaml` is correct (`1.0.0+2` for RC2)
 - [ ] Package ID remains `com.rorostudio.memereactionrush`
 
 ## Legal + policy

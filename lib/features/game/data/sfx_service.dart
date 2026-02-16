@@ -3,9 +3,9 @@ import 'package:audioplayers/audioplayers.dart';
 import '../../../core/logging/app_logger.dart';
 
 class SfxService {
-  SfxService({AudioPlayer? player}) : _player = player ?? AudioPlayer();
+  SfxService({AudioPlayer? player}) : _player = player;
 
-  final AudioPlayer _player;
+  AudioPlayer? _player;
 
   Future<void> playCorrect({required bool enabled}) async {
     if (!enabled) return;
@@ -19,8 +19,9 @@ class SfxService {
 
   Future<void> _playAsset(String assetPath) async {
     try {
-      await _player.stop();
-      await _player.play(AssetSource(assetPath));
+      _player ??= AudioPlayer();
+      await _player!.stop();
+      await _player!.play(AssetSource(assetPath));
     } catch (error, stackTrace) {
       AppLogger.log(
         'Failed to play SFX: $assetPath',
@@ -31,5 +32,10 @@ class SfxService {
     }
   }
 
-  Future<void> dispose() => _player.dispose();
+  Future<void> dispose() async {
+    final player = _player;
+    if (player != null) {
+      await player.dispose();
+    }
+  }
 }

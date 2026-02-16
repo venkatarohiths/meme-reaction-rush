@@ -53,6 +53,8 @@ class _ThrowingRepository extends LocalScoreRepository {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   setUp(() {
     SharedPreferences.setMockInitialValues({});
   });

@@ -9,6 +9,18 @@ import 'core/logging/app_logger.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
 
+  ErrorWidget.builder = (FlutterErrorDetails details) => const Material(
+    child: Center(
+      child: Padding(
+        padding: EdgeInsets.all(20),
+        child: Text(
+          'Unexpected rendering issue. Please restart the round.',
+          textAlign: TextAlign.center,
+        ),
+      ),
+    ),
+  );
+
   FlutterError.onError = (FlutterErrorDetails details) {
     AppLogger.log(
       'Flutter framework error',

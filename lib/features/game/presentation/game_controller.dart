@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/logging/app_logger.dart';
 import '../data/local_score_repository.dart';
 import '../data/question_bank.dart';
 import '../data/sfx_service.dart';
@@ -60,19 +61,46 @@ class GameController extends ChangeNotifier {
 
   Future<void> toggleHaptics() async {
     _hapticsEnabled = !_hapticsEnabled;
-    await _scoreRepository.saveHapticsEnabled(_hapticsEnabled);
+    try {
+      await _scoreRepository.saveHapticsEnabled(_hapticsEnabled);
+    } catch (error, stackTrace) {
+      AppLogger.log(
+        'Failed to persist haptics setting',
+        level: LogLevel.warning,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
     notifyListeners();
   }
 
   Future<void> toggleSound() async {
     _soundEnabled = !_soundEnabled;
-    await _scoreRepository.saveSoundEnabled(_soundEnabled);
+    try {
+      await _scoreRepository.saveSoundEnabled(_soundEnabled);
+    } catch (error, stackTrace) {
+      AppLogger.log(
+        'Failed to persist sound setting',
+        level: LogLevel.warning,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
     notifyListeners();
   }
 
   Future<void> resetBestScore() async {
     _bestScore = 0;
-    await _scoreRepository.resetBestScore();
+    try {
+      await _scoreRepository.resetBestScore();
+    } catch (error, stackTrace) {
+      AppLogger.log(
+        'Failed to reset best score',
+        level: LogLevel.warning,
+        error: error,
+        stackTrace: stackTrace,
+      );
+    }
     notifyListeners();
   }
 
@@ -162,7 +190,16 @@ class GameController extends ChangeNotifier {
     _isFinished = true;
     if (_score > _bestScore) {
       _bestScore = _score;
-      await _scoreRepository.saveBestScore(_bestScore);
+      try {
+        await _scoreRepository.saveBestScore(_bestScore);
+      } catch (error, stackTrace) {
+        AppLogger.log(
+          'Failed to persist best score',
+          level: LogLevel.warning,
+          error: error,
+          stackTrace: stackTrace,
+        );
+      }
     }
   }
 
